@@ -2,9 +2,34 @@
   "name": "desktop",
   "version": "0.1.0",
   "private": true,
-  "description": "ScreenshotSticky desktop app stub (Tauri/Electron) — full UI in a follow-up PR",
+  "type": "module",
+  "description": "ScreenshotSticky desktop app — Tauri 2 + React glass UI",
   "scripts": {
-    "dev": "echo \"Desktop app scaffold only — see README.md\"",
-    "build": "echo \"Desktop app scaffold only — see README.md\""
+    "dev": "vite --port 1420",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 1420",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "typecheck": "tsc --noEmit --pretty false"
+  },
+  "dependencies": {
+    "@screenshotsticky/ui": "workspace:*",
+    "@tauri-apps/api": "^2.5.0",
+    "@tauri-apps/plugin-shell": "^2.2.1",
+    "framer-motion": "^13.1.0",
+    "lucide-react": "^1.31.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@tauri-apps/cli": "^2.5.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5",
+    "vite": "^6.3.3"
   }
 }

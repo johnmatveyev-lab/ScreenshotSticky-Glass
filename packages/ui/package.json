@@ -1,0 +1,13 @@
+{
+  "name": "@screenshotsticky/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./glass.css": "./src/glass.css",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "files": [
+    "src"
+  ]
+}

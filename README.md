@@ -8,23 +8,35 @@ Ultra-premium glassmorphic marketing site and desktop app monorepo for **Screens
 
 ```
 apps/
-  web/        Next.js 15 (App Router) marketing website
-  desktop/    Tauri/Electron stub (desktop UI in a follow-up PR)
-packages/     Reserved for shared packages
+  web/          Next.js 15 marketing website
+  desktop/      Tauri 2 + React desktop UI (sticky panel, studios)
+packages/
+  ui/           Shared glass design tokens (@screenshotsticky/ui)
 ```
 
 ## Stack
 
 - **pnpm** workspaces
 - **apps/web** — Next.js 15, TypeScript, Tailwind CSS v4, Framer Motion
-- Design system: ScreenshotSticky Glass (ethereal mesh gradient + multi-layer frosted glass)
+- **apps/desktop** — Tauri 2 + Vite + React + Tailwind (UI preview via Vite; native shell on macOS/Windows)
+- **packages/ui** — shared CSS tokens + glass utilities
 
 ## Quick start
 
 ```bash
 pnpm install
-pnpm dev                 # apps/web on http://localhost:3000
-pnpm --filter web build  # production build
+
+# Marketing site
+pnpm dev                      # http://localhost:3000
+pnpm --filter web build
+
+# Desktop UI (Vite preview — no native deps required)
+pnpm desktop:dev              # http://localhost:1420
+pnpm desktop:build
+
+# Native Tauri (requires local platform toolchain)
+pnpm desktop:tauri:dev
+pnpm desktop:tauri:build
 ```
 
 ## Website routes
@@ -42,19 +54,21 @@ pnpm --filter web build  # production build
 | `/login` | Login |
 | `/signup` | Signup |
 
-Mac download CTA points to the latest GitHub release zip for Apple Silicon.
+## Desktop windows
+
+| Query | Surface |
+|-------|---------|
+| `/?window=main` | Sticky panel + floating tiles |
+| `/?window=image-studio` | Image Studio |
+| `/?window=video-studio` | Video Studio |
+
+See [`apps/desktop/README.md`](apps/desktop/README.md) for Tauri notes.
 
 ## Design tokens
 
-Defined in `apps/web/src/app/globals.css`:
+Canonical tokens: `packages/ui/src/tokens.css` + `glass.css`
 
 - Gradient: `#A5C8FF` → `#D4C1FF` → `#FFD1B8` → `#C1F0E0`
 - Ink: `#0F0F0F`
 - Accents: soft blue `#5B8CFF`, soft purple `#9B7BFF`, mint, peach
 - Glass utilities: `.glass`, `.glass-strong`, `.glass-tile`
-
-Shared UI lives under `apps/web/src/components/` (Header, Footer, GlassCard, FloatingTile, Button, etc.).
-
-## Desktop
-
-See [`apps/desktop/README.md`](apps/desktop/README.md). Scaffold only in this PR.

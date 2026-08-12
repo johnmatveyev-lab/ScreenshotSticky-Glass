@@ -7,6 +7,11 @@
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
     "lint": "pnpm --filter web lint",
-    "start": "pnpm --filter web start"
+    "start": "pnpm --filter web start",
+    "desktop:dev": "pnpm --filter desktop dev",
+    "desktop:build": "pnpm --filter desktop build",
+    "desktop:tauri:dev": "pnpm --filter desktop tauri:dev",
+    "desktop:tauri:build": "pnpm --filter desktop tauri:build",
+    "build:all": "pnpm --filter web build && pnpm --filter desktop build"
   }
 }
