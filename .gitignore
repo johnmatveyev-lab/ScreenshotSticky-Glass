@@ -12,4 +12,6 @@ dist
 out
 coverage
 .vercel
+.playwright-mcp
+landing.png
 apps/desktop/src-tauri/target
