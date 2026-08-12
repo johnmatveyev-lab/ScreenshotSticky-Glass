@@ -1,0 +1,48 @@
+:root {
+  --bg-blue: #a5c8ff;
+  --bg-lavender: #d4c1ff;
+  --bg-peach: #ffd1b8;
+  --bg-mint: #c1f0e0;
+
+  --ink: #0f0f0f;
+  --ink-soft: #2a2a2a;
+  --ink-muted: #5c5c5c;
+  --ink-inverse: #ffffff;
+
+  --accent-blue: #5b8cff;
+  --accent-purple: #9b7bff;
+  --accent-mint: #7ed9b8;
+  --accent-peach: #ffb089;
+
+  --glass-bg: rgba(255, 255, 255, 0.38);
+  --glass-bg-strong: rgba(255, 255, 255, 0.52);
+  --glass-bg-soft: rgba(255, 255, 255, 0.28);
+  --glass-border: rgba(15, 15, 15, 0.22);
+  --glass-border-strong: rgba(15, 15, 15, 0.32);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+
+  --shadow-glass:
+    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 -1px 0 rgba(15, 15, 15, 0.04) inset,
+    0 10px 30px rgba(40, 50, 90, 0.1),
+    0 2px 8px rgba(40, 50, 90, 0.06);
+
+  --shadow-glass-lg:
+    0 1px 0 rgba(255, 255, 255, 0.65) inset,
+    0 -1px 0 rgba(15, 15, 15, 0.05) inset,
+    0 24px 60px rgba(40, 50, 90, 0.14),
+    0 8px 20px rgba(40, 50, 90, 0.08);
+
+  --shadow-tile:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 14px 36px rgba(40, 50, 90, 0.14),
+    0 4px 12px rgba(40, 50, 90, 0.08);
+
+  --radius-card: 24px;
+  --radius-tile: 18px;
+  --radius-pill: 999px;
+
+  --studio-bg: #121214;
+  --studio-panel: #1c1c20;
+  --studio-line: rgba(255, 255, 255, 0.1);
+}
