@@ -1,0 +1,14 @@
+import { SITE_URL } from "@/lib/constants";
+
+export const dynamic = "force-static";
+export const revalidate = false;
+
+export default function robots() {
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
+    sitemap: `${SITE_URL}/sitemap.xml`,
+  };
+}

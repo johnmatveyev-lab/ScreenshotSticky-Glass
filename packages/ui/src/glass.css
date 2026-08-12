@@ -1,0 +1,68 @@
+@import "./tokens.css";
+
+.mesh-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 15%, var(--bg-blue) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 55% at 85% 10%, var(--bg-peach) 0%, transparent 50%),
+    radial-gradient(ellipse 65% 50% at 75% 80%, var(--bg-mint) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 60% at 20% 85%, var(--bg-lavender) 0%, transparent 55%),
+    linear-gradient(135deg, #c9dcff 0%, #e2d4ff 35%, #ffdcc8 70%, #d4f5e8 100%);
+}
+
+.glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.34) 45%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  position: relative;
+}
+
+.glass-strong {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  backdrop-filter: blur(36px) saturate(170%);
+  -webkit-backdrop-filter: blur(36px) saturate(170%);
+  border: 1.5px solid var(--glass-border-strong);
+  box-shadow: var(--shadow-glass-lg);
+}
+
+.glass-tile {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1.5px solid rgba(15, 15, 15, 0.18);
+  box-shadow: var(--shadow-tile);
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.55rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fff 0%, #f3f3f3 100%);
+  border: 1px solid rgba(15, 15, 15, 0.16);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 3px 8px rgba(40, 50, 90, 0.12),
+    0 1px 2px rgba(40, 50, 90, 0.08);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
