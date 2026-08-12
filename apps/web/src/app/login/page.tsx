@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   Flower2,
@@ -13,10 +14,16 @@ import { FloatingTile } from "@/components/FloatingTile";
 import { SiteShell } from "@/components/SiteShell";
 import { GitHubIcon, StickyLogo } from "@/components/icons";
 import { SITE_NAME } from "@/lib/constants";
+import { useAuth } from "@/components/AuthProvider";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [oauthNote, setOauthNote] = useState<string | null>(null);
 
   return (
     <SiteShell footer="bar">
@@ -87,7 +94,19 @@ export default function LoginPage() {
           <h2 className="text-2xl font-bold tracking-tight text-ink">Sign in</h2>
           <form
             className="mt-6 flex flex-col gap-3"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={(event) => {
+              event.preventDefault();
+              setPending(true);
+              setError(null);
+              void login(email, password).then((message) => {
+                setPending(false);
+                if (message) {
+                  setError(message);
+                  return;
+                }
+                router.push("/account");
+              });
+            }}
           >
             <label className="text-xs font-medium text-ink-muted">
               Email
@@ -111,9 +130,13 @@ export default function LoginPage() {
                 required
               />
             </label>
-            <Button type="submit" className="mt-2 w-full">
-              Sign in
+            <Button type="submit" className="mt-2 w-full" disabled={pending}>
+              {pending ? "Signing in…" : "Sign in"}
             </Button>
+            {error && <p className="text-sm text-red-600">{error}</p>}
+            <p className="text-xs text-ink-muted">
+              Accounts are stored in this browser until Pro cloud sync ships.
+            </p>
           </form>
 
           <div className="my-5 flex items-center gap-3 text-xs text-ink-muted">
@@ -123,13 +146,27 @@ export default function LoginPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <Button variant="secondary" className="w-full" iconLeft={<GitHubIcon size={15} />}>
+            <Button
+              variant="secondary"
+              className="w-full"
+              iconLeft={<GitHubIcon size={15} />}
+              onClick={() =>
+                setOauthNote("GitHub and Apple sign-in ship with Pro cloud sync. Use email for now.")
+              }
+            >
               GitHub
             </Button>
-            <Button variant="secondary" className="w-full">
+            <Button
+              variant="secondary"
+              className="w-full"
+              onClick={() =>
+                setOauthNote("GitHub and Apple sign-in ship with Pro cloud sync. Use email for now.")
+              }
+            >
               Apple
             </Button>
           </div>
+          {oauthNote && <p className="mt-3 text-xs text-ink-muted">{oauthNote}</p>}
 
           <p className="mt-6 text-center text-sm text-ink-soft">
             New here?{" "}

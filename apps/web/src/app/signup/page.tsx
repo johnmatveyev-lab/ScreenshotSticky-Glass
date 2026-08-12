@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import {
   Flower2,
   PenTool,
@@ -13,11 +14,21 @@ import { FloatingTile } from "@/components/FloatingTile";
 import { SiteShell } from "@/components/SiteShell";
 import { GitHubIcon, StickyLogo } from "@/components/icons";
 import { SITE_NAME } from "@/lib/constants";
+import { isPlanId } from "@/lib/auth";
+import { useAuth } from "@/components/AuthProvider";
 
-export default function SignupPage() {
+function SignupForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const planParam = searchParams.get("plan");
+  const plan = isPlanId(planParam) ? planParam : "free";
+  const { register } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [oauthNote, setOauthNote] = useState<string | null>(null);
 
   return (
     <SiteShell footer="bar">
@@ -85,9 +96,26 @@ export default function SignupPage() {
           <h2 className="text-2xl font-bold tracking-tight text-ink">
             Create account
           </h2>
+          {plan !== "free" && (
+            <p className="mt-1 text-sm text-ink-muted">
+              Selected plan: <span className="font-semibold text-ink">{plan}</span>
+            </p>
+          )}
           <form
             className="mt-6 flex flex-col gap-3"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={(event) => {
+              event.preventDefault();
+              setPending(true);
+              setError(null);
+              void register({ name, email, password, plan }).then((message) => {
+                setPending(false);
+                if (message) {
+                  setError(message);
+                  return;
+                }
+                router.push("/account");
+              });
+            }}
           >
             <label className="text-xs font-medium text-ink-muted">
               Name
@@ -121,9 +149,13 @@ export default function SignupPage() {
                 required
               />
             </label>
-            <Button type="submit" className="mt-2 w-full">
-              Create account
+            <Button type="submit" className="mt-2 w-full" disabled={pending}>
+              {pending ? "Creating…" : "Create account"}
             </Button>
+            {error && <p className="text-sm text-red-600">{error}</p>}
+            <p className="text-xs text-ink-muted">
+              Local account on this device. Cloud sync is a Pro feature in progress.
+            </p>
           </form>
 
           <div className="my-5 flex items-center gap-3 text-xs text-ink-muted">
@@ -133,13 +165,27 @@ export default function SignupPage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <Button variant="secondary" className="w-full" iconLeft={<GitHubIcon size={15} />}>
+            <Button
+              variant="secondary"
+              className="w-full"
+              iconLeft={<GitHubIcon size={15} />}
+              onClick={() =>
+                setOauthNote("GitHub and Apple sign-in ship with Pro cloud sync. Use email for now.")
+              }
+            >
               GitHub
             </Button>
-            <Button variant="secondary" className="w-full">
+            <Button
+              variant="secondary"
+              className="w-full"
+              onClick={() =>
+                setOauthNote("GitHub and Apple sign-in ship with Pro cloud sync. Use email for now.")
+              }
+            >
               Apple
             </Button>
           </div>
+          {oauthNote && <p className="mt-3 text-xs text-ink-muted">{oauthNote}</p>}
 
           <p className="mt-6 text-center text-sm text-ink-soft">
             Already have an account?{" "}
@@ -150,5 +196,13 @@ export default function SignupPage() {
         </div>
       </div>
     </SiteShell>
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <Suspense fallback={null}>
+      <SignupForm />
+    </Suspense>
   );
 }

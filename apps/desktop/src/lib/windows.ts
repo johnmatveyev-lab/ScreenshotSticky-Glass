@@ -17,24 +17,37 @@ export function getActiveWindow(): AppWindow {
   return "main";
 }
 
-export function setActiveWindow(next: AppWindow) {
+export function getCaptureIdFromUrl(): string | null {
+  const params = new URLSearchParams(window.location.search);
+  return params.get("id");
+}
+
+export function setActiveWindow(next: AppWindow, captureId?: string) {
   const url = new URL(window.location.href);
   url.searchParams.set("window", next);
+  if (captureId) url.searchParams.set("id", captureId);
+  else url.searchParams.delete("id");
   window.history.pushState({}, "", url);
   window.dispatchEvent(new PopStateEvent("popstate"));
 }
 
-export async function openStudioWindow(next: Exclude<AppWindow, "main">) {
+export async function openStudioWindow(
+  next: Exclude<AppWindow, "main">,
+  captureId?: string,
+) {
+  const path = captureId
+    ? `/?window=${next}&id=${encodeURIComponent(captureId)}`
+    : `/?window=${next}`;
   try {
     const { WebviewWindow } = await import("@tauri-apps/api/webviewWindow");
-    const label = next;
+    const label = captureId ? `${next}-${captureId.slice(0, 8)}` : next;
     const existing = await WebviewWindow.getByLabel(label);
     if (existing) {
       await existing.setFocus();
       return;
     }
     const win = new WebviewWindow(label, {
-      url: `/?window=${next}`,
+      url: path,
       title: next === "image-studio" ? "Image Studio" : "Video Studio",
       width: next === "image-studio" ? 1100 : 1280,
       height: next === "image-studio" ? 720 : 820,
@@ -42,12 +55,10 @@ export async function openStudioWindow(next: Exclude<AppWindow, "main">) {
       decorations: true,
       transparent: false,
     });
-    win.once("tauri://error", (event) => {
-      console.warn("Failed to open studio window", event);
-      setActiveWindow(next);
+    win.once("tauri://error", () => {
+      setActiveWindow(next, captureId);
     });
   } catch {
-    // Browser / Vite preview fallback
-    setActiveWindow(next);
+    setActiveWindow(next, captureId);
   }
 }

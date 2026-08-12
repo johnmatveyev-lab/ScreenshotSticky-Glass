@@ -1,6 +1,7 @@
 export const SITE_NAME = "ScreenshotSticky";
 export const SITE_TAGLINE = "Capture. Pin. Create. Share.";
-export const SITE_URL = "https://screenshotsticky.com";
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://screenshotsticky.com";
 export const SITE_VERSION = "1.2.0";
 
 export const MAC_DOWNLOAD_URL =

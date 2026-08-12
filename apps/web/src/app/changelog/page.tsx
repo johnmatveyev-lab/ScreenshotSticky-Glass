@@ -14,9 +14,41 @@ import { SiteShell } from "@/components/SiteShell";
 
 const releases = [
   {
+    version: "v1.3.0",
+    title: "Glass web + working studios",
+    latest: true,
+    items: [
+      "Marketing site: local accounts, SEO, privacy/terms",
+      "Desktop: region capture, real Image Studio canvas, Video Studio export",
+      "Captures persist in IndexedDB and pin as sticky tiles",
+    ],
+    tiles: (
+      <>
+        <FloatingTile
+          className="absolute -right-2 top-6 z-10"
+          tint="neutral"
+          rotate={10}
+          delay={0.15}
+          size="sm"
+        >
+          <PenTool size={16} className="text-ink-muted" />
+        </FloatingTile>
+        <FloatingTile
+          className="absolute -right-4 bottom-6 z-10"
+          tint="blue"
+          rotate={-8}
+          delay={0.25}
+          size="md"
+        >
+          <Video size={18} className="text-[#4A78D8]" />
+        </FloatingTile>
+      </>
+    ),
+  },
+  {
     version: "v1.2.0",
     title: "Glass UI + Region Capture",
-    latest: true,
+    latest: false,
     items: [
       "Refined frosted glass interface",
       "Instant region boxing",

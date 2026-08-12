@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { getActiveWindow, type AppWindow } from "@/lib/windows";
+import { CaptureProvider } from "@/store/CaptureContext";
 import { ImageStudio } from "@/windows/ImageStudio";
 import { MainWindow } from "@/windows/MainWindow";
 import { VideoStudio } from "@/windows/VideoStudio";
 
-export default function App() {
+function WindowRoot() {
   const [windowId, setWindowId] = useState<AppWindow>(() => getActiveWindow());
 
   useEffect(() => {
@@ -29,4 +30,12 @@ export default function App() {
       return _exhaustive;
     }
   }
+}
+
+export default function App() {
+  return (
+    <CaptureProvider>
+      <WindowRoot />
+    </CaptureProvider>
+  );
 }

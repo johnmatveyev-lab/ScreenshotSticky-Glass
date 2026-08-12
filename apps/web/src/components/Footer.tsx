@@ -76,7 +76,7 @@ export function Footer({ variant = "bar" }: FooterProps) {
         </div>
 
         <p className="text-xs text-ink-muted sm:text-right">
-          © 2024 {SITE_NAME}. All rights reserved.
+          © 2026 {SITE_NAME}. All rights reserved.
         </p>
       </motion.div>
     </footer>

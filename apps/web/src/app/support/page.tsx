@@ -109,8 +109,19 @@ export default function SupportPage() {
           ) : (
             <form
               className="flex flex-col gap-3"
-              onSubmit={(e) => {
-                e.preventDefault();
+              onSubmit={(event) => {
+                event.preventDefault();
+                const subject = encodeURIComponent(`ScreenshotSticky support from ${name}`);
+                const body = encodeURIComponent(`${message}\n\n— ${name} <${email}>`);
+                window.location.href = `mailto:support@screenshotsticky.com?subject=${subject}&body=${body}`;
+                try {
+                  const existing = window.localStorage.getItem("ss-glass-tickets");
+                  const tickets = existing ? (JSON.parse(existing) as unknown[]) : [];
+                  tickets.push({ name, email, message, at: Date.now() });
+                  window.localStorage.setItem("ss-glass-tickets", JSON.stringify(tickets));
+                } catch {
+                  // ignore quota
+                }
                 setSent(true);
               }}
             >

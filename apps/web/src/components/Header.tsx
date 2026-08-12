@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MAC_DOWNLOAD_URL, NAV_LINKS, SITE_NAME } from "@/lib/constants";
+import { useAuth } from "./AuthProvider";
 import { Button } from "./Button";
 import { DownloadTrayIcon, StickyLogo } from "./icons";
 
@@ -13,6 +14,7 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const isAuth = pathname === "/login" || pathname === "/signup";
+  const { session } = useAuth();
 
   return (
     <header className="pointer-events-none sticky top-0 z-50 px-4 pt-4 sm:px-6">
@@ -56,10 +58,10 @@ export function Header() {
           <div className="flex items-center gap-2">
             {!isAuth && (
               <Link
-                href="/login"
+                href={session ? "/account" : "/login"}
                 className="hidden rounded-full px-3 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:bg-black/5 hover:text-ink sm:inline-flex"
               >
-                Login
+                {session ? session.name.split(" ")[0] : "Login"}
               </Link>
             )}
             <Button
@@ -101,19 +103,21 @@ export function Header() {
                   </Link>
                 ))}
                 <Link
-                  href="/login"
+                  href={session ? "/account" : "/login"}
                   onClick={() => setOpen(false)}
                   className="rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-black/5"
                 >
-                  Login
+                  {session ? "Account" : "Login"}
                 </Link>
-                <Link
-                  href="/signup"
-                  onClick={() => setOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-black/5"
-                >
-                  Sign up
-                </Link>
+                {!session && (
+                  <Link
+                    href="/signup"
+                    onClick={() => setOpen(false)}
+                    className="rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-black/5"
+                  >
+                    Sign up
+                  </Link>
+                )}
               </div>
             </motion.nav>
           )}
