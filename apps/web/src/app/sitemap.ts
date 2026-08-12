@@ -1,5 +1,8 @@
 import { SITE_URL } from "@/lib/constants";
 
+export const dynamic = "force-static";
+export const revalidate = false;
+
 const routes = [
   "",
   "/features",
