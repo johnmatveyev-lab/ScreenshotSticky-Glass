@@ -42,7 +42,7 @@ export function FloatingTile({
   return (
     <motion.div
       className={[
-        "glass-tile relative flex items-center justify-center",
+        "glass-tile relative flex items-center justify-center will-change-transform",
         "bg-gradient-to-br",
         tints[tint],
         sizes[size],
@@ -50,16 +50,17 @@ export function FloatingTile({
       ]
         .join(" ")
         .trim()}
-      style={{ rotate }}
-      initial={{ opacity: 0, scale: 0.88, y: 12 }}
+      initial={{ opacity: 0, scale: 0.88, y: 12, rotate }}
       animate={{
         opacity: 1,
         scale: 1,
+        rotate,
         y: [0, -drift, 0],
       }}
       transition={{
         opacity: { duration: 0.6, delay },
         scale: { duration: 0.6, delay },
+        rotate: { duration: 0.6, delay },
         y: {
           duration: 5 + delay * 2,
           repeat: Infinity,
@@ -74,7 +75,7 @@ export function FloatingTile({
       </span>
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-[1px] rounded-[inherit] bg-gradient-to-br from-white/50 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-[1px] rounded-[inherit] bg-gradient-to-br from-white/45 via-transparent to-transparent"
       />
     </motion.div>
   );

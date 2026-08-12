@@ -18,10 +18,10 @@ export function SiteShell({
 }: SiteShellProps) {
   return (
     <div className="relative min-h-screen overflow-x-hidden">
-      <div className="mesh-gradient fixed inset-0 -z-10" />
+      <div className="mesh-gradient absolute inset-0 -z-10 min-h-full" />
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10 opacity-40"
+        className="pointer-events-none absolute inset-0 -z-10 min-h-full opacity-40"
         style={{
           backgroundImage:
             "radial-gradient(rgba(255,255,255,0.35) 0.6px, transparent 0.6px)",

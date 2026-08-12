@@ -65,11 +65,10 @@ export function HeroComposition() {
       </FloatingTile>
 
       <motion.div
-        initial={{ opacity: 0, y: 24, rotateX: 8 }}
-        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        className="glass-strong absolute left-1/2 top-1/2 z-[5] w-[78%] max-w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-[28px] p-4 sm:p-5"
-        style={{ transformStyle: "preserve-3d" }}
+        className="glass-strong absolute left-1/2 top-[48%] z-[5] w-[78%] max-w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-[28px] p-4 sm:p-5"
       >
         <div className="flex flex-col gap-3">
           <button

@@ -1,0 +1,65 @@
+- generic [ref=f2e2]:
+  - banner:
+    - generic [ref=f2e5]:
+      - link "ScreenshotSticky" [ref=f2e6] [cursor=pointer]:
+        - /url: /
+      - navigation [ref=f2e12]:
+        - link "Features" [ref=f2e13] [cursor=pointer]:
+          - /url: /features
+        - link "Download" [ref=f2e14] [cursor=pointer]:
+          - /url: /download
+        - link "Pricing" [ref=f2e15] [cursor=pointer]:
+          - /url: /pricing
+        - link "Docs" [ref=f2e16] [cursor=pointer]:
+          - /url: /docs
+        - link "Changelog" [ref=f2e17] [cursor=pointer]:
+          - /url: /changelog
+        - link "About" [ref=f2e18] [cursor=pointer]:
+          - /url: /about
+        - link "Support" [ref=f2e19] [cursor=pointer]:
+          - /url: /support
+      - generic [ref=f2e20]:
+        - link "Login" [ref=f2e21] [cursor=pointer]:
+          - /url: /login
+        - link "Get the app" [ref=f2e22] [cursor=pointer]:
+          - /url: https://github.com/johnmatveyev-lab/ScreenshotSticky/releases/latest/download/ScreenshotSticky-macOS-arm64.zip
+  - main [ref=f2e26]:
+    - generic [ref=f2e27]:
+      - generic [ref=f2e28]:
+        - heading "Capture that sticks." [level=1] [ref=f2e29]
+        - paragraph [ref=f2e30]: Screenshots and recordings become frosted sticky tiles on your Mac. Always on top. Always within reach. Drag them into Slack, Figma, or anywhere.
+        - generic [ref=f2e31]:
+          - link "Download for Mac" [ref=f2e32] [cursor=pointer]:
+            - /url: https://github.com/johnmatveyev-lab/ScreenshotSticky/releases/latest/download/ScreenshotSticky-macOS-arm64.zip
+          - link "View on GitHub" [ref=f2e39] [cursor=pointer]:
+            - /url: https://github.com/johnmatveyev-lab/ScreenshotSticky
+      - generic [ref=f2e86]:
+        - button "Screenshot A" [ref=f2e87]:
+          - generic [ref=f2e88]: Screenshot
+          - generic [ref=f2e92]: A
+        - button "Record S" [ref=f2e93]:
+          - generic [ref=f2e94]: Record
+          - generic [ref=f2e98]: S
+        - generic [ref=f2e99]:
+          - generic [ref=f2e100]: A
+          - generic [ref=f2e101]: S
+          - generic [ref=f2e102]: Drag to capture
+        - generic [ref=f2e103]: 286 × 164
+    - generic [ref=f2e106]:
+      - generic [ref=f2e114]:
+        - heading "Sticky, not buried" [level=2] [ref=f2e115]
+        - paragraph [ref=f2e116]: Floating tiles that stack, drag, and double-click to edit.
+      - generic [ref=f2e122]:
+        - heading "Box it. Capture it." [level=2] [ref=f2e123]
+        - paragraph [ref=f2e124]: Two keys. Press A to drag for screenshots. Press S for recordings.
+      - generic [ref=f2e133]:
+        - heading "Studios built-in" [level=2] [ref=f2e134]
+        - paragraph [ref=f2e135]: Pen, crop, AI captions, and export — Image Studio + Video Studio.
+      - generic [ref=f2e142]:
+        - heading "Frosted chrome" [level=2] [ref=f2e143]
+        - paragraph [ref=f2e144]: macOS Glass UI. Apple Silicon native.
+  - contentinfo [ref=f2e145]:
+    - generic [ref=f2e146]:
+      - generic [ref=f2e147]: Version 1.2.0
+      - link "screenshotsticky.com" [ref=f2e153] [cursor=pointer]:
+        - /url: https://screenshotsticky.com

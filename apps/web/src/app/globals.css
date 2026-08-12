@@ -18,8 +18,8 @@
   --glass-bg: rgba(255, 255, 255, 0.38);
   --glass-bg-strong: rgba(255, 255, 255, 0.52);
   --glass-bg-soft: rgba(255, 255, 255, 0.28);
-  --glass-border: rgba(15, 15, 15, 0.14);
-  --glass-border-strong: rgba(15, 15, 15, 0.22);
+  --glass-border: rgba(15, 15, 15, 0.22);
+  --glass-border-strong: rgba(15, 15, 15, 0.32);
   --glass-highlight: rgba(255, 255, 255, 0.72);
   --glass-inner-glow: rgba(255, 255, 255, 0.45);
 
@@ -75,7 +75,13 @@ body {
   min-height: 100vh;
   color: var(--ink);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  background: #e8e4f4;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 15%, var(--bg-blue) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 55% at 85% 10%, var(--bg-peach) 0%, transparent 50%),
+    radial-gradient(ellipse 65% 50% at 75% 80%, var(--bg-mint) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 60% at 20% 85%, var(--bg-lavender) 0%, transparent 55%),
+    linear-gradient(135deg, #c9dcff 0%, #e2d4ff 35%, #ffdcc8 70%, #d4f5e8 100%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -102,36 +108,15 @@ a {
 .glass {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.32) 45%,
-    rgba(255, 255, 255, 0.22) 100%
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.34) 45%,
+    rgba(255, 255, 255, 0.24) 100%
   );
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid var(--glass-border);
+  border: 1.5px solid var(--glass-border);
   box-shadow: var(--shadow-glass);
   position: relative;
-}
-
-.glass::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.75) 0%,
-    rgba(255, 255, 255, 0.15) 40%,
-    rgba(255, 255, 255, 0.05) 70%,
-    rgba(255, 255, 255, 0.35) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
 }
 
 .glass-strong {
@@ -150,12 +135,12 @@ a {
 .glass-tile {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.58) 0%,
-    rgba(255, 255, 255, 0.28) 100%
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.3) 100%
   );
   backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid rgba(15, 15, 15, 0.12);
+  border: 1.5px solid rgba(15, 15, 15, 0.18);
   box-shadow: var(--shadow-tile);
 }
 
