@@ -1,0 +1,15 @@
+{
+  "name": "ScreenshotSticky-Glass",
+  "install": "pnpm install --frozen-lockfile",
+  "terminals": [
+    {
+      "name": "web",
+      "command": "pnpm --filter web dev"
+    },
+    {
+      "name": "desktop",
+      "command": "pnpm --filter desktop dev"
+    }
+  ],
+  "ports": [3000, 1420]
+}
