@@ -14,9 +14,41 @@ import { SiteShell } from "@/components/SiteShell";
 
 const releases = [
   {
+    version: "v1.3.1",
+    title: "Mac app on the site + deploy pipelines",
+    latest: true,
+    items: [
+      "Native Apple Silicon zip served from /downloads on the marketing site",
+      "GitHub Pages, Vercel, and Tauri macOS GitHub Actions workflows",
+      "Download page points at the hosted ScreenshotSticky.app",
+    ],
+    tiles: (
+      <>
+        <FloatingTile
+          className="absolute -right-2 top-6 z-10"
+          tint="peach"
+          rotate={8}
+          delay={0.15}
+          size="sm"
+        >
+          <Sparkles size={16} className="text-[#C4845A]" />
+        </FloatingTile>
+        <FloatingTile
+          className="absolute -right-4 bottom-6 z-10"
+          tint="mint"
+          rotate={-8}
+          delay={0.25}
+          size="md"
+        >
+          <Sun size={18} className="text-[#3FA88A]" />
+        </FloatingTile>
+      </>
+    ),
+  },
+  {
     version: "v1.3.0",
     title: "Glass web + working studios",
-    latest: true,
+    latest: false,
     items: [
       "Marketing site: local accounts, SEO, privacy/terms",
       "Desktop: region capture, real Image Studio canvas, Video Studio export",

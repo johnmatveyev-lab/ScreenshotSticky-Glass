@@ -13,7 +13,8 @@
     "desktop:tauri:dev": "pnpm --filter desktop tauri:dev",
     "desktop:tauri:build": "pnpm --filter desktop tauri:build",
     "test": "pnpm --filter web test && pnpm --filter desktop test",
-    "build:all": "pnpm --filter web build && pnpm --filter desktop build"
+    "build:all": "pnpm --filter web build && pnpm --filter desktop build",
+    "build:pages": "GITHUB_PAGES=true pnpm --filter web build"
   },
   "pnpm": {
     "onlyBuiltDependencies": ["esbuild", "sharp", "unrs-resolver"]

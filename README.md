@@ -57,9 +57,9 @@ pnpm desktop:tauri:build
 | `/login` `/signup` `/account` | Local browser accounts |
 | `/privacy` `/terms` | Legal |
 
-Mac download CTAs point at the native Apple Silicon zip:
+Mac download CTAs serve the native Apple Silicon zip from this site:
 
-`https://github.com/johnmatveyev-lab/ScreenshotSticky/releases/latest/download/ScreenshotSticky-macOS-arm64.zip`
+`/downloads/ScreenshotSticky-macOS-arm64.zip` (v1.2.0 `ScreenshotSticky.app`)
 
 ## Desktop
 
@@ -81,9 +81,31 @@ See [`apps/desktop/README.md`](apps/desktop/README.md) for Tauri notes.
 
 ## Deploy
 
-- **Vercel:** import the repo, root directory `apps/web` (or use the repo root with `pnpm --filter web build`). Headers live in `apps/web/vercel.json`.
-- **Netlify:** `netlify.toml` uses `@netlify/plugin-nextjs`.
-- Set `NEXT_PUBLIC_SITE_URL` to the production origin.
+### Vercel
+
+1. Import this GitHub repo in the [Vercel dashboard](https://vercel.com/new/import).
+2. Set **Root Directory** to `apps/web` (or leave the repo root and use the root `vercel.json` build command `pnpm --filter web build`).
+3. Set `NEXT_PUBLIC_SITE_URL` to the production origin (for example `https://screenshotsticky-glass.vercel.app`).
+
+GitHub Action `.github/workflows/vercel.yml` deploys on `main` when `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` repo secrets are present.
+
+### GitHub Pages
+
+`.github/workflows/pages.yml` publishes a static export to
+
+`https://johnmatveyev-lab.github.io/ScreenshotSticky-Glass/`
+
+Enable **Settings → Pages → Build and deployment → GitHub Actions** once.
+
+### macOS app
+
+The installable Apple Silicon zip is committed at `apps/web/public/downloads/ScreenshotSticky-macOS-arm64.zip` and is also published on GitHub Releases.
+
+`.github/workflows/release-macos.yml` builds the Tauri glass shell on `macos-latest` (unsigned `.dmg`). Native `tauri:dev` / `tauri:build` still need a local Mac for signed/notarized builds.
+
+### Netlify
+
+`netlify.toml` uses `@netlify/plugin-nextjs`. Set `NEXT_PUBLIC_SITE_URL` to the production origin.
 
 ## Design tokens
 

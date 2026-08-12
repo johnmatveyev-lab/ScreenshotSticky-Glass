@@ -42,6 +42,8 @@ Native OS vibrancy/acrylic can still be layered on later; CSS glass matches the 
 | `pnpm --filter desktop tauri:dev` | Native Tauri window + Vite |
 | `pnpm --filter desktop tauri:build` | Bundle macOS `.dmg` / Windows `.msi` / etc. |
 
+CI (`.github/workflows/release-macos.yml`) builds an unsigned Apple Silicon `.dmg` on `macos-latest`. The installable native zip shipped on the website is `apps/web/public/downloads/ScreenshotSticky-macOS-arm64.zip`.
+
 ## Native build notes
 
 ### macOS

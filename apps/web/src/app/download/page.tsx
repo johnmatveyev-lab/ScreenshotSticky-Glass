@@ -7,7 +7,12 @@ import { GlassCard } from "@/components/GlassCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SiteShell } from "@/components/SiteShell";
 import { DownloadTrayIcon } from "@/components/icons";
-import { MAC_DOWNLOAD_URL, SITE_VERSION } from "@/lib/constants";
+import {
+  GITHUB_RELEASES_URL,
+  MAC_APP_VERSION,
+  MAC_DOWNLOAD_URL,
+  NATIVE_REPO_URL,
+} from "@/lib/constants";
 
 export default function DownloadPage() {
   return (
@@ -36,17 +41,21 @@ export default function DownloadPage() {
               </div>
               <div>
                 <h2 className="text-xl font-semibold text-ink">macOS</h2>
-                <p className="text-sm text-ink-muted">Apple Silicon · v{SITE_VERSION}</p>
+                <p className="text-sm text-ink-muted">
+                  Apple Silicon · v{MAC_APP_VERSION}
+                </p>
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-              Optimized for M-series Macs. Frosted sticky tiles, Image Studio,
-              and Video Studio — ready in seconds.
+              Native ScreenshotSticky.app for M-series Macs. Frosted sticky
+              tiles, Image Studio, and Video Studio — unzip and drag to
+              Applications.
             </p>
             <ul className="mt-4 space-y-2 text-sm text-ink-soft">
               <li>• macOS 13 Ventura or later</li>
               <li>• Apple Silicon (arm64)</li>
               <li>• Global shortcuts A / S</li>
+              <li>• Direct download from this site (~592 KB zip)</li>
             </ul>
             <div className="mt-6">
               <Button
@@ -58,6 +67,27 @@ export default function DownloadPage() {
                 Download for Mac
               </Button>
             </div>
+            <p className="mt-4 text-xs leading-relaxed text-ink-muted">
+              If macOS says the app is from an unidentified developer: System
+              Settings → Privacy &amp; Security → Open Anyway.{" "}
+              <a
+                href={GITHUB_RELEASES_URL}
+                className="underline decoration-black/20 underline-offset-2 hover:text-ink"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub releases
+              </a>
+              {" · "}
+              <a
+                href={NATIVE_REPO_URL}
+                className="underline decoration-black/20 underline-offset-2 hover:text-ink"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                native source
+              </a>
+            </p>
           </GlassCard>
 
           <GlassCard className="p-7" delay={0.12}>
